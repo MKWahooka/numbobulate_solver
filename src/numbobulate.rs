@@ -158,6 +158,20 @@ pub fn numbobulate(nums: [i32; 4], goal: i32) -> (Vec<i32>, Vec<Operation>) {
     return (vec![], vec![]);
 }
 
+pub fn result_to_string(result: (Vec<i32>, Vec<Operation>)) -> String {
+    let (combo, ops) = result;
+
+    if combo.len() == 0 {
+        return "No solution found".to_string();
+    }
+
+    let mut output = "".to_string();
+    for i in 0..ops.len() {
+        output.push_str(&format!("{} {} ", combo[i], ops[i]));
+    }
+    output.push_str(&format!("{}", combo[combo.len() - 1]));
+    output
+}
 #[cfg(test)]
 mod tests {
     use super::*;

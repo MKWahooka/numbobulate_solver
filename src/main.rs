@@ -1,17 +1,24 @@
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+mod gui;
 mod numbobulate;
-use numbobulate::*;
+use gui::*;
 
-fn main() {
-    let result = numbobulate([1, 2, 6, 9], 71);
-    print_result(result);
-}
+fn main() -> eframe::Result {
+    let options = eframe::NativeOptions {
+        viewport: egui::ViewportBuilder::default().with_inner_size([240.0, 240.0]),
+        ..Default::default()
+    };
+    eframe::run_native(
+        "Numbobulate solver",
+        options,
+        Box::new(|cc| {
+            // This gives us image support:
+            egui_extras::install_image_loaders(&cc.egui_ctx);
 
-fn print_result(result: (Vec<i32>, Vec<Operation>)) {
-    let (combo, ops) = result;
-    let mut output = "".to_string();
-    for i in 0..ops.len() {
-        output.push_str(&format!("{} {} ", combo[i], ops[i]));
-    }
-    output.push_str(&format!("{}", combo[combo.len() - 1]));
-    println!("{}", output)
+            Ok(Box::<MyApp>::default())
+        }),
+    )
+
+    // let result = numbobulate([1, 2, 6, 9], 71);
+    // print_result(result);
 }
